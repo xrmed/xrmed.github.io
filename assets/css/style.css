@@ -1,0 +1,474 @@
+/* Medical XR @ IEEE VR 2027 */
+
+:root {
+  --purple: #675493;
+  --purple-dark: #4d487c;
+  --teal: #6ebacb;
+  --text: #1a1a1a;
+  --muted: #5f5f6b;
+  --surface: #f6f5fa;
+  --border: #e3e0ee;
+  --radius: 8px;
+  --max-width: 72rem; /* shared outer width so every section's left edge lines up */
+  --measure: 52rem; /* comfortable line length for single-column text */
+  --font-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-heading: Lato, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* keep anchor targets clear of the sticky bar */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: #fff;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--purple);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--purple-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--purple);
+  color: #fff;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: #fff;
+}
+
+/* ---------- Top bar ---------- */
+
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1.5rem;
+  background: #000;
+}
+
+.site-bar__home {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.site-bar__home:hover {
+  color: #fff;
+}
+
+.site-bar__home img {
+  border-radius: 50%;
+  background: #fff; /* keeps the purple logo legible on black */
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 22rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: url("../images/header-background.png") center / cover no-repeat;
+}
+
+.hero__logo {
+  width: min(100%, 36rem);
+  margin-bottom: 1rem;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--purple);
+}
+
+.hero__kicker {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 400;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  color: var(--purple-dark);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding-block: 3rem;
+}
+
+.section + .section {
+  border-top: 1px solid var(--border);
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--purple);
+}
+
+.prose p,
+.prose ul {
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .prose p {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
+.prose ul {
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+.prose li ul {
+  margin: 0.5rem 0 0;
+}
+
+.prose strong {
+  color: var(--purple-dark);
+}
+
+.figure {
+  margin: 2rem auto 0;
+  border-radius: var(--radius);
+}
+
+/* ---------- Two-column layouts ---------- */
+
+.container.prose > * {
+  max-width: var(--measure);
+}
+
+.split {
+  display: grid;
+  gap: 1rem 4rem;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .split--media {
+    align-items: center;
+  }
+
+  .split .figure {
+    margin-top: 0;
+  }
+}
+
+.tba {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--teal);
+}
+
+.footnote {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: var(--purple-dark);
+  color: #fff;
+}
+
+button.button {
+  border: 0;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.button--small {
+  padding: 0.35rem 1rem;
+  font-size: 0.9375rem;
+}
+
+button.button--small {
+  font-size: 0.9375rem;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Organizing committee ---------- */
+
+.prose .people {
+  list-style: none;
+  padding: 0;
+}
+
+.prose .people li {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Carousels ---------- */
+
+.galleries {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .galleries {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.carousel {
+  margin: 0;
+}
+
+.carousel__viewport {
+  position: relative;
+}
+
+.carousel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: var(--radius);
+  background: #111;
+  aspect-ratio: 4 / 3;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  scroll-snap-align: center;
+}
+
+.carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--purple-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel__btn:hover {
+  background: #fff;
+}
+
+.carousel__btn--prev {
+  left: 0.75rem;
+}
+
+.carousel__btn--next {
+  right: 0.75rem;
+}
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.carousel__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+}
+
+.carousel__dot[aria-current="true"] {
+  background: var(--purple);
+}
+
+.carousel figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- LinkedIn banner ---------- */
+
+.section--banner {
+  background: url("../images/section-background.png") center / cover no-repeat;
+}
+
+.community {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.community__logo {
+  flex: none;
+}
+
+.community__logo img {
+  width: 5rem;
+  height: 5rem;
+}
+
+.community p {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3vw, 1.625rem);
+  line-height: 1.35;
+  color: var(--purple-dark);
+}
+
+@media (max-width: 560px) {
+  .community {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ---------- Supporters ---------- */
+
+#supporters h2 {
+  text-align: center;
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logos img {
+  max-height: 4.5rem;
+  max-width: 10rem;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding-block: 2rem 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer img {
+  margin-inline: auto;
+  max-width: 32rem;
+  width: 100%;
+}
